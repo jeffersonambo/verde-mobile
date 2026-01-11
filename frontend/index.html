@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verde - Urban Climate Monitoring System</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.png">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://kit.fontawesome.com/effd3867de.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="main">
+        <!-- Header with Verde Branding -->
+        <header class="header">
+            <div class="logo">
+                <i class="fa-solid fa-leaf"></i>
+                <h1>VERDE</h1>
+            </div>
+            <p class="tagline">Urban Climate Monitoring System</p>
+        </header>
+
+        <!-- Search Container -->
+        <div class="searchContainer">
+            <form class="searchBar" onsubmit="return false">
+                <input id="input" type="text" placeholder="Search City" autocomplete="off">
+                <button id="search"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </form>
+        </div>
+
+        <!-- Featured Philippine Cities -->
+        <div class="featured-cities">
+            <h2><i class="fa-solid fa-city"></i> URBAN Philippines</h2>
+            
+            <!-- Metro Manila Cities -->
+            <div class="city-category">
+                <h3><i class="fa-solid fa-building"></i> Metro Manila</h3>
+                <div class="city-grid" id="metroManilaCities">
+                    <!-- Cities will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Major Urban Areas -->
+            <div class="city-category">
+                <h3><i class="fa-solid fa-map-location-dot"></i> Major Urban Areas</h3>
+                <div class="city-tabs">
+                    <button class="tab-btn active" data-region="luzon">Luzon</button>
+                    <button class="tab-btn" data-region="visayas">Visayas</button>
+                    <button class="tab-btn" data-region="mindanao">Mindanao</button>
+                </div>
+                <div class="city-grid" id="majorCities">
+                    <!-- Cities will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Grid -->
+        <div class="dashboard">
+            <!-- Primary Weather Card -->
+            <div class="primary-card">
+                <div class="cityContainer">
+                    <p class="city">Loading...</p>
+                    <p class="country"></p>
+                </div>
+                <div class="tempContainer">
+                    <p class="celsius">--°C</p>
+                    <p class="fahren">--°F</p>
+                    <p class="feels-like">Feels like --°C</p>
+                </div>
+                <div class="weather-icon">
+                    <i class="fa-solid fa-cloud-sun"></i>
+                </div>
+                <p class="description">Loading weather data...</p>
+            </div>
+
+            <!-- Environmental Metrics Grid -->
+            <div class="metrics-grid">
+                <!-- Air Quality -->
+                <div class="metric-card air-quality">
+                    <div class="metric-header">
+                        <i class="fa-solid fa-wind"></i>
+                        <span>Air Quality Index</span>
+                    </div>
+                    <p class="metric-value aqi">--</p>
+                    <p class="metric-label">AQI</p>
+                    <div class="aqi-bar">
+                        <div class="aqi-level"></div>
+                    </div>
+                    <p class="aqi-status">Loading...</p>
+                </div>
+
+                <!-- Humidity -->
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <i class="fa-sharp fa-solid fa-droplet"></i>
+                        <span>Humidity</span>
+                    </div>
+                    <p class="metric-value humidity">--%</p>
+                    <p class="metric-label">Relative Humidity</p>
+                </div>
+
+                <!-- Wind Speed -->
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <i class="fa-solid fa-wind"></i>
+                        <span>Wind Speed</span>
+                    </div>
+                    <p class="metric-value wind">-- km/h</p>
+                    <p class="metric-label">Wind Gusts</p>
+                </div>
+
+                <!-- UV Index -->
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <i class="fa-solid fa-sun"></i>
+                        <span>UV Index</span>
+                    </div>
+                    <p class="metric-value uv">--</p>
+                    <p class="metric-label">UV Radiation</p>
+                </div>
+
+                <!-- Atmospheric Pressure -->
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <span>Pressure</span>
+                    </div>
+                    <p class="metric-value pressure">-- hPa</p>
+                    <p class="metric-label">Atmospheric Pressure</p>
+                </div>
+
+                <!-- CO2 Levels -->
+                <div class="metric-card co2">
+                    <div class="metric-header">
+                        <i class="fa-solid fa-smog"></i>
+                        <span>CO2 Level</span>
+                    </div>
+                    <p class="metric-value co2-value">-- ppm</p>
+                    <p class="metric-label">Carbon Dioxide</p>
+                </div>
+
+                <!-- Visibility -->
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <i class="fa-solid fa-eye"></i>
+                        <span>Visibility</span>
+                    </div>
+                    <p class="metric-value visibility">-- km</p>
+                    <p class="metric-label">Visibility Range</p>
+                </div>
+
+                <!-- Sunrise/Sunset -->
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <i class="fa-regular fa-sun"></i>
+                        <span>Sun Cycle</span>
+                    </div>
+                    <div class="sun-times">
+                        <div class="sun-time">
+                            <i class="fa-solid fa-arrow-up"></i>
+                            <p class="sunrise">--:--</p>
+                            <span>Sunrise</span>
+                        </div>
+                        <div class="sun-time">
+                            <i class="fa-solid fa-arrow-down"></i>
+                            <p class="sunset">--:--</p>
+                            <span>Sunset</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hourly Forecast -->
+                <div class="metric-card hourly-forecast-card">
+                    <div class="metric-header">
+                        <i class="fa-solid fa-clock"></i>
+                        <span>Hourly Forecast</span>
+                    </div>
+                    <div id="hourlyForecast" class="hourly-scroll"></div>
+                </div>
+
+                <!-- 7-Day Forecast -->
+                <div class="metric-card daily-forecast-card">
+                    <div class="metric-header">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <span>7-Day Forecast</span>
+                    </div>
+                    <div id="dailyForecast" class="daily-scroll"></div>
+                </div>
+            </div>
+
+            <!-- Alerts Panel -->
+            <div class="alerts-panel">
+                <h3><i class="fa-solid fa-bell"></i> Environmental Alerts</h3>
+                <div class="alerts-list" id="alertsList">
+                    <p class="no-alerts">No active alerts</p>
+                </div>
+            </div>
+
+            <!-- Historical Data Chart -->
+            <div class="chart-panel">
+                <h3><i class="fa-solid fa-chart-line"></i> 24-Hour Temperature Trend</h3>
+                <canvas id="tempChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Verde Urban Climate Monitoring System</p>
+            <p class="last-update">Last updated: <span id="lastUpdate">--</span></p>
+        </footer>
+    </div>
+
+    <script src="index.js" type="module"></script>
+</body>
+</html>
